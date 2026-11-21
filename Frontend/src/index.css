@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. The palette comes from Indian natural dyes:
+   indigo (dye), madder (red), turmeric (yellow), plus leaf green.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f7f6fc;
+  --color-ink: #181548;
+  --color-mute: #5d5a85;
+  --color-line: #e3e1f3;
+
+  --color-dye-50: #f2f1ff;
+  --color-dye-100: #e5e3ff;
+  --color-dye-200: #cdc9ff;
+  --color-dye-300: #aaa4ff;
+  --color-dye-400: #8279f5;
+  --color-dye-500: #6256e8;
+  --color-dye-600: #4a3fd0;
+  --color-dye-700: #3b31ab;
+  --color-dye-800: #2d2685;
+  --color-dye-900: #1f1b5c;
+  --color-dye-950: #131040;
+
+  --color-madder-50: #fff0f4;
+  --color-madder-100: #ffdce6;
+  --color-madder-200: #ffb9cd;
+  --color-madder-300: #ff8aab;
+  --color-madder-400: #f35c88;
+  --color-madder-500: #e0386b;
+  --color-madder-600: #c42658;
+  --color-madder-700: #a21c47;
+
+  --color-turmeric-50: #fff9e5;
+  --color-turmeric-100: #fff0bd;
+  --color-turmeric-200: #ffe38a;
+  --color-turmeric-300: #ffd45c;
+  --color-turmeric-400: #ffc53d;
+  --color-turmeric-500: #f5a800;
+  --color-turmeric-600: #cf8700;
+
+  --color-leaf-50: #e9fbf3;
+  --color-leaf-100: #c9f4e0;
+  --color-leaf-500: #17a673;
+  --color-leaf-600: #0f8a5e;
+  --color-leaf-700: #0c6e4c;
+
+  --shadow-lift: 0 18px 40px -18px rgb(45 38 133 / 0.35);
+  --shadow-soft: 0 6px 24px -12px rgb(45 38 133 / 0.25);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 90s linear infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  /* 308px is a whole number of tiles for every pattern below, so the loop has no jump */
+  @keyframes drift {
+    to { transform: translate(308px, 308px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-dye-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-turmeric-300);
+    color: var(--color-ink);
+  }
+  input, select, textarea, button {
+    font: inherit;
+  }
+}
+
+/* loading placeholder with a moving highlight */
+@utility skeleton {
+  background: linear-gradient(90deg, #ebe9fa 25%, #f7f6fc 50%, #ebe9fa 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.75rem;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Printed-textile patterns, drawn with CSS only. Set the color with [--p:...] */
+@utility pattern-bandhani {
+  --p: rgb(255 255 255 / 0.55);
+  background-image: radial-gradient(circle, var(--p) 0 2.6px, transparent 3px),
+    radial-gradient(circle, var(--p) 0 2.6px, transparent 3px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+@utility pattern-block {
+  --p: rgb(255 255 255 / 0.5);
+  background-image: repeating-linear-gradient(90deg, var(--p) 0 3px, transparent 3px 14px),
+    repeating-linear-gradient(0deg, var(--p) 0 1px, transparent 1px 28px);
+}
+@utility pattern-ikat {
+  --p: rgb(255 255 255 / 0.4);
+  background-image: linear-gradient(135deg, var(--p) 25%, transparent 25%),
+    linear-gradient(225deg, var(--p) 25%, transparent 25%),
+    linear-gradient(315deg, var(--p) 25%, transparent 25%),
+    linear-gradient(45deg, var(--p) 25%, transparent 25%);
+  background-size: 28px 28px;
+  background-position: -14px 0, -14px 0, 0 0, 0 0;
+}
+@utility pattern-dots-fine {
+  --p: rgb(255 255 255 / 0.18);
+  background-image: radial-gradient(circle, var(--p) 0 1.2px, transparent 1.6px);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
