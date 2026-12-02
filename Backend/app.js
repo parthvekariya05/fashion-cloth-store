@@ -13,8 +13,14 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
-app.set('trust proxy', 1);
+// how many proxies sit in front of the server (on Render behind Vercel it is 2)
+app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 app.use(helmet());
+// API answers are different for each user, so no browser or CDN may store them
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 const allowedOrigins = [env.clientUrl];
 app.use(

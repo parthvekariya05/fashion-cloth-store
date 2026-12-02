@@ -27,3 +27,12 @@ dist-ssr
 .env
 .env.*
 !.env.example
+node_modules
+.env
+.env.*
+!.env.example
+*.log
+dist
+.dist
+Frontend_old/
+Frontend_broken/
