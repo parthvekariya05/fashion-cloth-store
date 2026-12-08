@@ -13,6 +13,8 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   if (message) return message;
   if (error?.code === 'ECONNABORTED') return 'The server took too long to respond. Please try again.';
   if (error?.request) return 'Cannot reach the server. Please check your connection.';
+    // the server (or a proxy in front of it) answered, but not with one of our messages, for example a 502 page
+  if (error?.response) return `The server could not handle this request (error ${error.response.status}). Please try again in a moment.`;
   return fallback;
 }
 
